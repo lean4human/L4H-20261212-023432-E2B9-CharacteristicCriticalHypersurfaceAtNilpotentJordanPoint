@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023432-E2B9-CharacteristicCriticalHypersurfaceAtNilpotentJordanPoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write $\\det(tI-L(x))=t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)$, and let $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)$ be the characteristic map. Set $\\operatorname{Crit}(\\Phi)=\\{x\\in M:\\operatorname{rank}d\\Phi_x<n\\}$.\n\nFor every $M,L,p$ satisfying the assumptions, does there exist an open neighborhood $V$ of $p$ such that\n$$\n\\operatorname{Crit}(\\Phi)\\cap V=\\{x\\in V:\\det L(x)=0\\}\n$$\nand this common set is a smooth embedded hypersurface in $V$?",
+          "title": "Characteristic-map critical hypersurfaces at nilpotent Jordan points",
+          "value": "The question tests whether the loss of rank of the characteristic map is governed by failure of invertibility near a nilpotent Jordan block. The companion family exhibits a nilpotent point with full characteristic rank."
+        },
+        "zh": {
+          "statement": "写 $\\det(tI-L(x))=t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)$，并令 $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)$ 为特征映射。记 $\\operatorname{Crit}(\\Phi)=\\{x\\in M:\\operatorname{rank}d\\Phi_x<n\\}$。\n\n对满足假设的任意 $M,L,p$，是否总存在 $p$ 的一个开邻域 $V$，使得\n$$\n\\operatorname{Crit}(\\Phi)\\cap V=\\{x\\in V:\\det L(x)=0\\}\n$$\n且这个公共集合是 $V$ 中的光滑嵌入超曲面？",
+          "title": "幂零 Jordan 点附近的特征映射临界超曲面",
+          "value": "本题检验在幂零 Jordan 点附近，特征映射的秩下降是否由算子失去可逆性决定。伴随矩阵族给出了特征映射满秩的幂零点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Twelve, Problem Seventy-Four, second paragraph, printed page 70.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev posed the question. Their companion-matrix criterion on printed page 60 yields a counterexample by taking the characteristic coefficients to be coordinate functions, as displayed on printed page 69. The origin is a single nilpotent Jordan block and the characteristic map has full rank there.",
+        "revision": "c854b5860226c4b6f1a7eb892a69181ed16a10ad",
+        "sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b"
+      },
+      "state": "preparing",
+      "target_digest": "744ea67730b3d4f888155b4dff6c31d766e062371cc24d570d252469d17fda1b"
+    }
+  }
 }
