@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a connected smooth real manifold of positive dimension $n$.",
+      "id": "pointed-real-domain",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ (U : Set (Fin n → ℝ)) (p : Fin n → ℝ)\n      (L : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ),\n      IsOpen U → p ∈ U →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L$ be a smooth field of endomorphisms of $TM$ whose Nijenhuis torsion vanishes.",
+      "id": "smooth-nijenhuis-operator",
+      "lean_fragment": "(∀ (k : ℕ) (i j : Fin n),\n        ContDiffOn ℝ k (fun x => L x i j) U) →\n      let coordinateDerivative := fun (f : (Fin n → ℝ) → ℝ) (j : Fin n) (x : Fin n → ℝ) =>\n        fderivWithin ℝ f U x (Pi.single j 1)\n      (∀ x ∈ U, ∀ i j k : Fin n,\n        Finset.univ.sum (fun a : Fin n =>\n          L x a j * coordinateDerivative (fun y => L y i k) a x -\n          L x a k * coordinateDerivative (fun y => L y i j) a x -\n          L x i a * coordinateDerivative (fun y => L y a k) j x +\n          L x i a * coordinateDerivative (fun y => L y a j) k x) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $L$ is gl-regular, so at every point its complex Jordan form has exactly one block for each eigenvalue.",
+      "id": "general-linear-regularity",
+      "lean_fragment": "(∀ x ∈ U, ∃ v : Fin n → ℝ,\n        (Matrix.of (fun (i j : Fin n) => Matrix.mulVec ((L x) ^ j.val) v i)).det ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p\\in M$ be a point at which $L(p)$ is a single nilpotent Jordan block of size $n$.",
+      "id": "nilpotent-base-point",
+      "lean_fragment": "(L p) ^ n = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\det(tI-L(x))=t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)$, and let $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)$ be the characteristic map.",
+      "id": "characteristic-map",
+      "lean_fragment": "let characteristic := fun (x : Fin n → ℝ) (i : Fin n) =>\n        -((L x).charpoly.coeff (n - 1 - i.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\operatorname{Crit}(\\Phi)=\\{x\\in M:\\operatorname{rank}d\\Phi_x<n\\}$.",
+      "id": "critical-set",
+      "lean_fragment": "let critical := fun (x : Fin n → ℝ) =>\n        (Matrix.of (fun (i j : Fin n) =>\n          coordinateDerivative (fun y => characteristic y i) j x)).det = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $M,L,p$ satisfying the assumptions, does there exist an open neighborhood $V$ of $p$ such that\n$$\n\\operatorname{Crit}(\\Phi)\\cap V=\\{x\\in V:\\det L(x)=0\\}\n$$",
+      "id": "neighborhood-and-zero-set",
+      "lean_fragment": "∃ V : Set (Fin n → ℝ), IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧\n        (∀ x ∈ V, critical x ↔ (L x).det = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and this common set is a smooth embedded hypersurface in $V$?",
+      "id": "smooth-hypersurface",
+      "lean_fragment": "∃ h : (Fin n → ℝ) → ℝ,\n          (∀ k : ℕ, ContDiffOn ℝ k h V) ∧\n          (∀ x ∈ V, ((L x).det = 0 ↔ h x = 0) ∧\n            (h x = 0 → fderivWithin ℝ h V x ≠ 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c854b5860226c4b6f1a7eb892a69181ed16a10ad",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the universal local equality and the smooth hypersurface requirement. It gives a precise target for a disproof by the first companion family.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question in the second paragraph of Problem Seventy-Four. Their first companion criterion on page sixty gives a counterexample with the characteristic coefficients chosen as coordinates, as in the displayed matrix on page sixty-nine.",
+      "motivation": "The question asks whether loss of rank of the characteristic map near a nilpotent Jordan point is governed by loss of invertibility of the Nijenhuis operator.",
+      "statement": "Write $\\det(tI-L(x))=t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)$, and let $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)$ be the characteristic map. Set $\\operatorname{Crit}(\\Phi)=\\{x\\in M:\\operatorname{rank}d\\Phi_x<n\\}$.\n\nFor every $M,L,p$ satisfying the assumptions, does there exist an open neighborhood $V$ of $p$ such that\n$$\n\\operatorname{Crit}(\\Phi)\\cap V=\\{x\\in V:\\det L(x)=0\\}\n$$\nand this common set is a smooth embedded hypersurface in $V$?",
+      "title": "Characteristic-map critical hypersurfaces at nilpotent Jordan points"
+    },
+    "zh": {
+      "contribution": "冻结命题明确邻域内的集合等式和嵌入超曲面条件，使第一伴随矩阵族可以针对原问给出否证。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在第七十四题第二段提出此问。取特征系数为坐标函数，由第六十页的第一伴随矩阵判据得到反例，矩阵形式见第六十九页。",
+      "motivation": "本题考察幂零若尔当点附近的特征映射是否恰在算子失去可逆性处降秩，以及该集合是否为光滑超曲面。",
+      "statement": "写 $\\det(tI-L(x))=t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)$，并令 $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)$ 为特征映射。记 $\\operatorname{Crit}(\\Phi)=\\{x\\in M:\\operatorname{rank}d\\Phi_x<n\\}$。\n\n对满足假设的任意 $M,L,p$，是否总存在 $p$ 的一个开邻域 $V$，使得\n$$\n\\operatorname{Crit}(\\Phi)\\cap V=\\{x\\in V:\\det L(x)=0\\}\n$$\n且这个公共集合是 $V$ 中的光滑嵌入超曲面？",
+      "title": "幂零 Jordan 点附近的特征映射临界超曲面"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023432-E2B9-CharacteristicCriticalHypersurfaceAtNilpotentJordanPoint",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included. The domain and witness neighborhood contain the base point. The parenthetical coordinate power is a proposed normalization and supplies no hypothesis.",
+    "correspondence": {
+      "conclusion": "There is an open neighborhood where the critical set equals the determinant zero set and is a smooth embedded hypersurface.",
+      "correspondence": "Coordinate charts preserve the characteristic coefficients, rank, and determinant zero set. A transverse local defining function expresses the neighborhood hypersurface condition.",
+      "definitions": "The operator has zero Nijenhuis torsion. A cyclic basis expresses general linear regularity, and the characteristic coefficients use the sign convention of Section Twelve.",
+      "hypotheses": "The point lies on a smooth real manifold of positive dimension. The operator is smooth and general linear regular, and it has a single nilpotent block at the chosen point.",
+      "reviewer": "site-review-NXi-lTR9453707WoICcusfahDSCsYZaUE_OSCZDuO74",
+      "scope": "The first paragraph asks independently about algebraic singularities and critical points. The phase-trajectory reflection theorem answers Problem Sixteen.",
+      "source_statement": "The second paragraph of Problem Seventy-Four on printed page seventy asks the universal local question at a single nilpotent Jordan block."
+    },
+    "dependencies": "Mathlib supplies the underlying coordinate calculus and matrix operations. The paper provides the companion criterion and the characteristic map convention. The frozen target and source review require no TrureTuring declaration.",
+    "domains": "Local smooth real coordinate domains model the connected manifold germ. All positive finite dimensions and every admissible pointed field are covered.",
+    "nonvacuity": "The two-dimensional first companion model with coordinate coefficients satisfies the hypotheses at the origin. Its characteristic differential has full rank there even though the determinant vanishes.",
+    "preparer": "site-publication-c854b5860226c4b6f1a7eb892a69181ed16a10ad",
+    "reviewer": "site-review-NXi-lTR9453707WoICcusfahDSCsYZaUE_OSCZDuO74",
+    "source_sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b",
+    "target_digest": "744ea67730b3d4f888155b4dff6c31d766e062371cc24d570d252469d17fda1b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Twelve, Problem Seventy-Four, second paragraph, printed page 70.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev posed the question. Their companion-matrix criterion on printed page 60 yields a counterexample by taking the characteristic coefficients to be coordinate functions, as displayed on printed page 69. The origin is a single nilpotent Jordan block and the characteristic map has full rank there.",
+    "revision": "c854b5860226c4b6f1a7eb892a69181ed16a10ad",
+    "sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b"
+  },
+  "source_digest": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b",
+  "sources": {
+    "README.md": {
+      "sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (U : Set (Fin n → ℝ)) (p : Fin n → ℝ)\n      (L : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ),\n      IsOpen U → p ∈ U →\n      (∀ (k : ℕ) (i j : Fin n),\n        ContDiffOn ℝ k (fun x => L x i j) U) →\n      let coordinateDerivative := fun (f : (Fin n → ℝ) → ℝ) (j : Fin n) (x : Fin n → ℝ) =>\n        fderivWithin ℝ f U x (Pi.single j 1)\n      (∀ x ∈ U, ∀ i j k : Fin n,\n        Finset.univ.sum (fun a : Fin n =>\n          L x a j * coordinateDerivative (fun y => L y i k) a x -\n          L x a k * coordinateDerivative (fun y => L y i j) a x -\n          L x i a * coordinateDerivative (fun y => L y a k) j x +\n          L x i a * coordinateDerivative (fun y => L y a j) k x) = 0) →\n      (∀ x ∈ U, ∃ v : Fin n → ℝ,\n        (Matrix.of (fun (i j : Fin n) => Matrix.mulVec ((L x) ^ j.val) v i)).det ≠ 0) →\n      (L p) ^ n = 0 →\n      let characteristic := fun (x : Fin n → ℝ) (i : Fin n) =>\n        -((L x).charpoly.coeff (n - 1 - i.val))\n      let critical := fun (x : Fin n → ℝ) =>\n        (Matrix.of (fun (i j : Fin n) =>\n          coordinateDerivative (fun y => characteristic y i) j x)).det = 0\n      ∃ V : Set (Fin n → ℝ), IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧\n        (∀ x ∈ V, critical x ↔ (L x).det = 0) ∧\n        ∃ h : (Fin n → ℝ) → ℝ,\n          (∀ k : ℕ, ContDiffOn ℝ k h V) ∧\n          (∀ x ∈ V, ((L x).det = 0 ↔ h x = 0) ∧\n            (h x = 0 → fderivWithin ℝ h V x ≠ 0))\n",
+    "state": "preparing",
+    "target_digest": "744ea67730b3d4f888155b4dff6c31d766e062371cc24d570d252469d17fda1b"
+  },
+  "target_id": "proposition"
+}
