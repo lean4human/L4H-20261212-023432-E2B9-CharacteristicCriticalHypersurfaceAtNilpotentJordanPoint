@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimension and empty domains are excluded. From an arbitrary open domain, one may take the component containing the point.",
+      "clause": "pointed-real-domain",
+      "conclusion": "A small open chart neighborhood is enough for the desired neighborhood of the pointed germ.",
+      "definitions": "Real coordinate tuples indexed by Fin n are the smooth local model for the manifold and its tangent spaces.",
+      "dependencies": "Charts identify the geometric germ with an open subset of Euclidean space. The target imports Mathlib for the real coordinate tools.",
+      "hypotheses": "Openness and point membership permit restricting to a chart about the chosen point. The paper assumes connected real manifolds.",
+      "nonvacuity": "Euclidean space in every positive dimension is an admissible connected real domain, with the origin available as the point.",
+      "quantifiers": "Every positive natural dimension, every open coordinate domain, and every point in the domain are quantified before the conclusion.",
+      "scope_and_credit": "Page six gives the standing smoothness and connectedness assumptions. The neighborhood interpretation applies to the authors’ second paragraph on page seventy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The within-domain differential is the ordinary chart differential at interior points. Torsion vanishes automatically on a repeated input basis vector.",
+      "clause": "smooth-nijenhuis-operator",
+      "conclusion": "The displayed vanishing identifies the allowed matrix fields with local representatives of Nijenhuis operators.",
+      "definitions": "The derivative evaluates the differential on the coordinate basis vector. The four terms are the components of the Nijenhuis torsion on two coordinate vectors.",
+      "dependencies": "The expression follows from the bracket formula in Definition Two dot One and the tensoriality of Nijenhuis torsion.",
+      "hypotheses": "Smoothness supplies the required derivatives. Commuting coordinate vector fields make the term with their bracket vanish.",
+      "nonvacuity": "Constant matrix fields satisfy these smoothness and torsion conditions. The analytic companion example also satisfies them.",
+      "quantifiers": "Every entry is smooth to every finite order. Every point of the open domain and all three torsion component indices are covered.",
+      "scope_and_credit": "Definition Two dot One on page five supplies the condition on the operator used by the authors in Problem Seventy-Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies to real matrices with complex conjugate eigenvalues as well as to matrices with real eigenvalues.",
+      "clause": "general-linear-regularity",
+      "conclusion": "This hypothesis enforces the same general linear regularity at all nearby points as the source.",
+      "definitions": "The columns are successive powers of the endomorphism applied to the vector. Their determinant is nonzero exactly when they form a basis.",
+      "dependencies": "The cyclic basis criterion uses standard finite-dimensional linear algebra and the determinant of a square matrix.",
+      "hypotheses": "A real matrix has a real cyclic vector if and only if its minimal polynomial has full degree, equivalently there is one complex Jordan block per eigenvalue.",
+      "nonvacuity": "A single nilpotent Jordan block has a cyclic vector at its end. The first companion form admits a cyclic vector throughout its domain.",
+      "quantifiers": "Every point of the domain has a real cyclic vector. The vector may be chosen separately at each point.",
+      "scope_and_credit": "The equivalence matches the complex Jordan decomposition criterion in Definition Two dot Four on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the block is the zero endomorphism at the point. Nilpotence at the point permits nonzero determinant at nearby points.",
+      "clause": "nilpotent-base-point",
+      "conclusion": "The combined conditions give precisely the base point in the second paragraph of Problem Seventy-Four.",
+      "definitions": "For a cyclic nilpotent endomorphism the minimal polynomial has degree equal to the dimension, so its Jordan form consists of a single full block.",
+      "dependencies": "The matching uses nilpotent Jordan normal form and the full-degree minimal polynomial forced by cyclicity.",
+      "hypotheses": "The separate cyclicity condition applies at the point because it lies in the domain, and the displayed power supplies nilpotence.",
+      "nonvacuity": "The standard nilpotent block satisfies both conditions, and occurs at the origin of the two-dimensional companion family.",
+      "quantifiers": "The power vanishing is imposed at the universally quantified point, with dimension fixed for the whole instance.",
+      "scope_and_credit": "The nilpotent base point is in the original question on page seventy, independent of the differential nondegeneracy assumption in the preceding problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first coordinate is the negative coefficient just below the leading term and the last is the negative constant coefficient.",
+      "clause": "characteristic-map",
+      "conclusion": "The resulting ordered functions are exactly the characteristic map in the convention of Section Twelve.",
+      "definitions": "The coordinate with zero-based index i is the negative of the characteristic polynomial coefficient in degree n minus one minus i.",
+      "dependencies": "Mathlib’s matrix characteristic polynomial and coefficient operator supply the same monic determinant polynomial.",
+      "hypotheses": "Positive dimension and the bounded index enumerate exactly the degrees below the monic leading term.",
+      "nonvacuity": "Taking characteristic coefficients as coordinates in the first companion model produces the identity characteristic map.",
+      "quantifiers": "There is one coefficient function per coordinate index at each point of the domain.",
+      "scope_and_credit": "The defining sign and order appear on page sixty-eight. The equation labels on earlier pages use the local notation of their respective sections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full-rank differential at the base point makes that point noncritical even if the field fails to be invertible there.",
+      "clause": "critical-set",
+      "conclusion": "This is the critical set of the characteristic map used in both paragraphs of Problem Seventy-Four.",
+      "definitions": "A Jacobian row differentiates one characteristic coefficient and a column corresponds to one coordinate vector.",
+      "dependencies": "The criterion uses the square Jacobian and the differential on the open chart domain, with no additional nonlinear rank assumption.",
+      "hypotheses": "The derivative is between spaces of the same finite dimension. A square matrix has rank below the dimension exactly when its determinant vanishes.",
+      "nonvacuity": "The companion example has full characteristic rank. A constant field has zero differential and is critical throughout in positive dimension.",
+      "quantifiers": "Criticality is a pointwise predicate evaluated at every point involved in the requested equality.",
+      "scope_and_credit": "Section Twelve on pages sixty-eight and seventy gives this rank condition. Algebraic singularity in the first paragraph has its own definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nilpotent base point is in the determinant zero set. A full-rank characteristic differential there defeats equality in every eligible neighborhood.",
+      "clause": "neighborhood-and-zero-set",
+      "conclusion": "Both inclusions are asserted. This preserves the affirmative direction of the universal question and fixes the exact proposition for disproof.",
+      "definitions": "The pointwise equivalence says that the critical set restricted to the neighborhood equals the zero set of the field determinant there.",
+      "dependencies": "The counterexample follows from the first companion criterion and its equations on page sixty, using the coordinate coefficients shown on page sixty-nine.",
+      "hypotheses": "The neighborhood contains the base point and lies in the chart domain, so the field and its characteristic differential have the required local meanings.",
+      "nonvacuity": "The two-dimensional first companion field has the origin in its determinant zero set and an empty critical set.",
+      "quantifiers": "For each admissible field and base point, one open neighborhood is chosen. The equivalence then holds for every point of that neighborhood.",
+      "scope_and_credit": "The equality is the second paragraph’s claim on page seventy. The parenthetical coordinate power is presented as a proposed normalization, with no added vanishing-order hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The regularity test is imposed on the defining function. The determinant may vanish to higher order along a smooth hypersurface.",
+      "clause": "smooth-hypersurface",
+      "conclusion": "The determinant zero set has the required smoothness by the defining function, and the preceding equivalence transfers it to the critical set.",
+      "definitions": "A smooth real function with nonzero derivative along its zero set defines a smooth embedded hypersurface in the chart.",
+      "dependencies": "The local hypersurface theorem follows from the regular level-set theorem and the embedded submanifold chart theorem.",
+      "hypotheses": "Conversely, around the base point of an embedded hypersurface, one can shrink the neighborhood and take a transverse chart coordinate as the defining function.",
+      "nonvacuity": "A coordinate hyperplane is the regular zero set of its transverse coordinate. Nilpotence puts the base point in the proposed common set.",
+      "quantifiers": "One defining function is chosen for the same neighborhood, smooth to every finite order. The regularity condition applies at each zero there.",
+      "scope_and_credit": "This clause is the smooth hypersurface requirement in the authors’ second paragraph. The written counterexample already breaks the preceding equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ba280ba843883822a8e4d7841a04371a3d75b0db16e824cabd3447b89e80120",
+  "repository": "lean4human/L4H-20261212-023432-E2B9-CharacteristicCriticalHypersurfaceAtNilpotentJordanPoint",
+  "reviewer_operation": "site-review-NXi-lTR9453707WoICcusfahDSCsYZaUE_OSCZDuO74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the second paragraph of Problem Seventy-Four from the standing real smooth setting through the general linear regularity and nilpotent block hypotheses to the universal neighborhood equality and embedded hypersurface conclusion. Definitions and sign conventions match pages five, six, and sixty-eight. The first paragraph poses a separate open-ended relationship question. The parenthetical coordinate-power statement is phrased as a proposed normalization. The affirmative proposition is retained for disproof. The source itself supplies the companion criterion for that negative answer on page sixty.",
+  "source_digest": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b",
+  "target_id": "proposition"
+}
