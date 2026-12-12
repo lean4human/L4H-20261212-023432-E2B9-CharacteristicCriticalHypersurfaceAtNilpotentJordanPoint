@@ -24,6 +24,30 @@
           "value": "本题检验在幂零 Jordan 点附近，特征映射的秩下降是否由算子失去可逆性决定。伴随矩阵族给出了特征映射满秩的幂零点。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included. The domain and witness neighborhood contain the base point. The parenthetical coordinate power is a proposed normalization and supplies no hypothesis.",
+        "correspondence": {
+          "conclusion": "There is an open neighborhood where the critical set equals the determinant zero set and is a smooth embedded hypersurface.",
+          "correspondence": "Coordinate charts preserve the characteristic coefficients, rank, and determinant zero set. A transverse local defining function expresses the neighborhood hypersurface condition.",
+          "definitions": "The operator has zero Nijenhuis torsion. A cyclic basis expresses general linear regularity, and the characteristic coefficients use the sign convention of Section Twelve.",
+          "hypotheses": "The point lies on a smooth real manifold of positive dimension. The operator is smooth and general linear regular, and it has a single nilpotent block at the chosen point.",
+          "reviewer": "site-review-NXi-lTR9453707WoICcusfahDSCsYZaUE_OSCZDuO74",
+          "scope": "The first paragraph asks independently about algebraic singularities and critical points. The phase-trajectory reflection theorem answers Problem Sixteen.",
+          "source_statement": "The second paragraph of Problem Seventy-Four on printed page seventy asks the universal local question at a single nilpotent Jordan block."
+        },
+        "dependencies": "Mathlib supplies the underlying coordinate calculus and matrix operations. The paper provides the companion criterion and the characteristic map convention. The frozen target and source review require no TrureTuring declaration.",
+        "domains": "Local smooth real coordinate domains model the connected manifold germ. All positive finite dimensions and every admissible pointed field are covered.",
+        "evidence": {
+          "audit_sha256": "951be884ce4ba2bb86c3234624aee22cdc36b91f30c6f2a88f872aae717bae80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ba280ba843883822a8e4d7841a04371a3d75b0db16e824cabd3447b89e80120"
+        },
+        "nonvacuity": "The two-dimensional first companion model with coordinate coefficients satisfies the hypotheses at the origin. Its characteristic differential has full rank there even though the determinant vanishes.",
+        "preparer": "site-publication-c854b5860226c4b6f1a7eb892a69181ed16a10ad",
+        "reviewer": "site-review-NXi-lTR9453707WoICcusfahDSCsYZaUE_OSCZDuO74",
+        "source_sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b",
+        "target_digest": "744ea67730b3d4f888155b4dff6c31d766e062371cc24d570d252469d17fda1b"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "c854b5860226c4b6f1a7eb892a69181ed16a10ad",
         "sha256": "5f2536d428fb21e62925812d7d847354a3d40e28d7a7205982669df6c550202b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "744ea67730b3d4f888155b4dff6c31d766e062371cc24d570d252469d17fda1b"
     }
   }
